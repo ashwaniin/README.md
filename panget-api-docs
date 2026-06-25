@@ -1,1 +1,50 @@
+🚀 Panget Aadhaar To PAN API
+Professional Wallet Based Aadhaar To PAN Verification API
 
+Features:
+
+✔ Aadhaar To PAN Verification
+✔ Real Time Mask PAN Detection
+✔ Secure Reference ID Tracking
+✔ Wallet Auto Debit System
+✔ Callback URL Support
+✔ Transaction Logs
+✔ API Logs
+✔ IP Whitelist Security
+✔ Admin Approval System
+🌐 Base URL
+https://console.panget.in/api/aadhaar_to_pan/
+📤 Request API GET
+Endpoint: request.php
+
+Parameter	Required	Description
+username	YES	Your Username
+api_key	YES	Your API Key
+aadhaar_no	YES	12 Digit Aadhaar Number
+Example Request
+https://console.panget.in/api/aadhaar_to_pan/request.php?username=test&api_key=YOUR_API_KEY&aadhaar_no=919192929393
+Sample Response
+{ "status": "pending", "message": "Request Submitted Successfully", "data": { "reference_id": "20250514140350000", "aadhaar_no": "XXXXXXXX9356", "mask_pan": "JYXXXXXX2L", "pan_status": "pending", "fee_deducted": "60.00", "remaining_balance": "80.00", "created_at": "2025-05-14 14:03:52" } }
+🔍 Track API GET
+Endpoint: track.php
+
+Parameter	Required	Description
+reference_id	YES	Secure Reference ID
+Example Request
+https://console.panget.in/api/aadhaar_to_pan/track.php?reference_id=20250514140352381
+Pending Response
+{ "status": "pending", "message": "Request Under Review", "data": { "reference_id": "20250514140352381", "aadhaar_no": "XXXXXXXX9356", "pan_number": "JYXXXXXX2L", "pan_status": "pending", "remark": "Request Submitted", "created_at": "2025-05-14 14:03:52", "last_checked": "2025-05-14 14:15:21" } }
+Approved Response
+{ "status": "approved", "message": "PAN Approved Successfully", "data": { "reference_id": "20250514140352381", "aadhaar_no": "XXXXXXXX9356", "pan_number": "ABCDE1234F", "pan_status": "APPROVED", "remark": "PAN Generated Successfully", "created_at": "2025-05-14 14:03:52", "last_checked": "2025-05-14 14:25:10" } }
+🔔 Callback URL
+If Callback URL is added in API Key settings, status updates will automatically be sent to your callback URL.
+
+Callback URL Example
+POST https://yourdomain.com/callback.php
+Callback Response
+{ "status": "approved", "reference_id": "20250514140352381", "aadhaar_no": "XXXXXXXX9356", "pan_number": "JYCPK1192L", "message": "PAN Approved Successfully" }
+📌 Status Flow
+PENDING PROCESSING APPROVED REJECTED
+⚠ Error Response
+{ "status": "error", "message": "Invalid Reference ID" }
+© 2026 Panget API Services. All Rights Reserved.
